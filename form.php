@@ -1,3 +1,19 @@
+<?php
+
+$selectedLanguages =
+    $values['languages'] ?? [];
+
+if (!is_array($selectedLanguages)) {
+
+    $selectedLanguages =
+        explode(
+            ',',
+            $selectedLanguages
+        );
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="ru">
 
@@ -8,7 +24,9 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Лабораторная работа №5</title>
+    <title>
+        Лабораторная работа №5
+    </title>
 
     <link rel="stylesheet"
           href="style.css">
@@ -34,37 +52,45 @@
     </h1>
 
     <p class="author">
+
         Проект выполнила:
         Рыбалко Евгения
+
     </p>
 
-    <!-- СООБЩЕНИЕ ОБ УСПЕХЕ -->
+    <!-- УСПЕШНО -->
 
     <?php if (!empty($successMessage)): ?>
 
         <div class="success">
 
-            <?= htmlspecialchars($successMessage) ?>
+            <?= htmlspecialchars(
+                $successMessage
+            ) ?>
 
         </div>
 
     <?php endif; ?>
 
-    <!-- ЛОГИН / ПАРОЛЬ -->
+    <!-- ЛОГИН И ПАРОЛЬ -->
 
     <?php if (!empty($generatedLogin)): ?>
 
         <div class="credentials">
 
             <h3>
+
                 Ваши данные для входа
+
             </h3>
 
             <p>
 
                 <strong>Логин:</strong>
 
-                <?= htmlspecialchars($generatedLogin) ?>
+                <?= htmlspecialchars(
+                    $generatedLogin
+                ) ?>
 
             </p>
 
@@ -72,7 +98,9 @@
 
                 <strong>Пароль:</strong>
 
-                <?= htmlspecialchars($generatedPassword) ?>
+                <?= htmlspecialchars(
+                    $generatedPassword
+                ) ?>
 
             </p>
 
@@ -87,7 +115,7 @@
 
     <?php endif; ?>
 
-    <!-- КНОПКИ ВХОД / ВЫХОД -->
+    <!-- ВХОД / ВЫХОД -->
 
     <div class="auth-links">
 
@@ -111,6 +139,8 @@
 
     </div>
 
+    <!-- ФОРМА -->
+
     <form
         action="submit.php"
         method="POST"
@@ -128,16 +158,22 @@
             type="text"
             name="full_name"
 
-            value="<?= htmlspecialchars($values['full_name'] ?? '') ?>"
+            value="<?= htmlspecialchars(
+                $values['full_name'] ?? ''
+            ) ?>"
 
-            class="<?= isset($errors['full_name']) ? 'error' : '' ?>"
+            class="<?= isset($errors['full_name'])
+                ? 'error'
+                : '' ?>"
         >
 
         <?php if (isset($errors['full_name'])): ?>
 
             <div class="message">
 
-                <?= htmlspecialchars($errors['full_name']) ?>
+                <?= htmlspecialchars(
+                    $errors['full_name']
+                ) ?>
 
             </div>
 
@@ -155,16 +191,22 @@
             type="tel"
             name="phone"
 
-            value="<?= htmlspecialchars($values['phone'] ?? '') ?>"
+            value="<?= htmlspecialchars(
+                $values['phone'] ?? ''
+            ) ?>"
 
-            class="<?= isset($errors['phone']) ? 'error' : '' ?>"
+            class="<?= isset($errors['phone'])
+                ? 'error'
+                : '' ?>"
         >
 
         <?php if (isset($errors['phone'])): ?>
 
             <div class="message">
 
-                <?= htmlspecialchars($errors['phone']) ?>
+                <?= htmlspecialchars(
+                    $errors['phone']
+                ) ?>
 
             </div>
 
@@ -182,16 +224,22 @@
             type="email"
             name="email"
 
-            value="<?= htmlspecialchars($values['email'] ?? '') ?>"
+            value="<?= htmlspecialchars(
+                $values['email'] ?? ''
+            ) ?>"
 
-            class="<?= isset($errors['email']) ? 'error' : '' ?>"
+            class="<?= isset($errors['email'])
+                ? 'error'
+                : '' ?>"
         >
 
         <?php if (isset($errors['email'])): ?>
 
             <div class="message">
 
-                <?= htmlspecialchars($errors['email']) ?>
+                <?= htmlspecialchars(
+                    $errors['email']
+                ) ?>
 
             </div>
 
@@ -209,16 +257,22 @@
             type="date"
             name="birth_date"
 
-            value="<?= htmlspecialchars($values['birth_date'] ?? '') ?>"
+            value="<?= htmlspecialchars(
+                $values['birth_date'] ?? ''
+            ) ?>"
 
-            class="<?= isset($errors['birth_date']) ? 'error' : '' ?>"
+            class="<?= isset($errors['birth_date'])
+                ? 'error'
+                : '' ?>"
         >
 
         <?php if (isset($errors['birth_date'])): ?>
 
             <div class="message">
 
-                <?= htmlspecialchars($errors['birth_date']) ?>
+                <?= htmlspecialchars(
+                    $errors['birth_date']
+                ) ?>
 
             </div>
 
@@ -241,7 +295,8 @@
                     name="gender"
                     value="male"
 
-                    <?= ($values['gender'] ?? '') === 'male'
+                    <?= ($values['gender'] ?? '')
+                        === 'male'
                         ? 'checked'
                         : '' ?>
                 >
@@ -257,7 +312,8 @@
                     name="gender"
                     value="female"
 
-                    <?= ($values['gender'] ?? '') === 'female'
+                    <?= ($values['gender'] ?? '')
+                        === 'female'
                         ? 'checked'
                         : '' ?>
                 >
@@ -272,7 +328,9 @@
 
             <div class="message">
 
-                <?= htmlspecialchars($errors['gender']) ?>
+                <?= htmlspecialchars(
+                    $errors['gender']
+                ) ?>
 
             </div>
 
@@ -294,16 +352,14 @@
             <?php foreach ($languages as $language): ?>
 
                 <option
-
                     value="<?= $language['id'] ?>"
 
                     <?= in_array(
                         $language['id'],
-                        $values['languages'] ?? []
+                        $selectedLanguages
                     )
                     ? 'selected'
                     : '' ?>
-
                 >
 
                     <?= htmlspecialchars(
@@ -320,7 +376,9 @@
 
             <div class="message">
 
-                <?= htmlspecialchars($errors['languages']) ?>
+                <?= htmlspecialchars(
+                    $errors['languages']
+                ) ?>
 
             </div>
 
@@ -338,14 +396,20 @@
             name="biography"
             rows="5"
 
-            class="<?= isset($errors['biography']) ? 'error' : '' ?>"
-        ><?= htmlspecialchars($values['biography'] ?? '') ?></textarea>
+            class="<?= isset($errors['biography'])
+                ? 'error'
+                : '' ?>"
+        ><?= htmlspecialchars(
+            $values['biography'] ?? ''
+        ) ?></textarea>
 
         <?php if (isset($errors['biography'])): ?>
 
             <div class="message">
 
-                <?= htmlspecialchars($errors['biography']) ?>
+                <?= htmlspecialchars(
+                    $errors['biography']
+                ) ?>
 
             </div>
 
@@ -359,7 +423,9 @@
                 type="checkbox"
                 name="agreement"
 
-                <?= !empty($values['agreement'])
+                <?= !empty(
+                    $values['agreement']
+                )
                     ? 'checked'
                     : '' ?>
             >
@@ -372,7 +438,9 @@
 
             <div class="message">
 
-                <?= htmlspecialchars($errors['agreement']) ?>
+                <?= htmlspecialchars(
+                    $errors['agreement']
+                ) ?>
 
             </div>
 
@@ -407,5 +475,4 @@
 </div>
 
 </body>
-
 </html>
